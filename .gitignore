@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.playwright-cli/
+runtime/
+output/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.tmp
+backups/
+data_xp.json
+tmp-*.png

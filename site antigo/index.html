@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Noddy — O sistema operativo do teu Discord</title>
+  <meta name="description" content="Noddy reúne comunidade, moderação, eventos, suporte, áudio e inteligência artificial numa experiência única para Discord.">
+  <meta name="theme-color" content="#2563EB">
+  <link rel="icon" type="image/png" href="/img/emotes/happy.png">
+  <link rel="preload" as="image" href="/img/worlds/hero-universe.webp" type="image/webp" fetchpriority="high">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Inicialização imediata do tema antes do render para evitar flicker -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('xpk-theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.classList.remove('dark', 'light');
+        document.documentElement.classList.add(theme);
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Lucide Icons (biblioteca única e consistente) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="/css/tailwind.generated.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/nodi.css">
+  <link rel="stylesheet" href="/css/animations.css">
+  <link rel="stylesheet" href="/css/experience.css">
+  <link rel="stylesheet" href="/css/identity.css">
+  <link rel="stylesheet" href="/css/dashboard-next.css">
+</head>
+
+<body class="antialiased selection:bg-[#2563EB] selection:text-white min-h-screen flex flex-col font-sans overflow-x-hidden">
+
+  <!-- Barra de progresso de leitura no topo -->
+  <div id="progress-indicator" aria-hidden="true"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- Main Dynamic Application Container -->
+  <div id="app" class="relative z-10 flex-1 flex flex-col">
+    <!-- Renderizado dinamicamente pelo router em /js/app.js -->
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="/js/app.js"></script>
+</body>
+
+</html>
